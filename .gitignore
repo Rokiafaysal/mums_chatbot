@@ -1,0 +1,12 @@
+.DS_Store
+
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+
+.env
+
+data/docstore.json
+data/my_qdrant_data/

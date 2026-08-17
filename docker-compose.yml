@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    container_name: mums_api
+    ports:
+      - "5000:5000"      # ← السيرفر بره على 5000، جوه الكونتينر 8000
+    env_file:
+      - .env
+    volumes:
+      # Put your unzipped notebook data here on the host:
+      #   ./data/my_qdrant_data   (the Qdrant folder)
+      #   ./data/docstore.json
+      # The sqlite db and HF model cache will also be created in ./data
+      - ./data:/data
+    restart: unless-stopped
+
+  # Optional: the Gradio chat UI. Start with:  docker compose --profile ui up
+  ui:
+    build: .
+    container_name: mums_ui
+    command: ["python", "-m", "app.gradio_ui"]
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    environment:
+      - GRADIO_PORT=7860
+    volumes:
+      - ./data:/data
+    profiles: ["ui"]
+    restart: unless-stopped
