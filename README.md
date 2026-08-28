@@ -1,68 +1,129 @@
-# Mums App — AI Maternity Assistant
+#  Mums App — AI Maternity Assistant
 
-A production-ready Arabic RAG chatbot for maternal care,
-converted from notebook to a fully structured Python project
-with Docker, FastAPI, and voice I/O.
+> A production-ready Arabic AI chatbot for maternal care, built with a full RAG pipeline, voice support, and Docker deployment.
 
-## Project Structure
+---
 
+##  What is Mums?
+
+Mums is an Arabic-first AI assistant designed to support mothers with reliable, medically-safe information about maternal and infant care.
+
+It uses **Retrieval-Augmented Generation (RAG)** over a custom dataset of **3,920 Arabic maternal care articles**, ensuring answers are grounded in real, curated knowledge — not hallucinations.
+
+---
+
+## ✨ Key Features
+
+- 🔍 **Arabic RAG Pipeline** — LlamaIndex + Qdrant vector search over 3,920 articles
+- 🧠 **Arabic-native LLM** — Cohere Aya model with custom prompt engineering
+- 🛡️ **Medical Safety Layer** — blocks unsafe recommendations for infants automatically
+- 🎙️ **Voice I/O** — Whisper (speech-to-text) + edge-tts (text-to-speech)
+- ⚡ **FastAPI Backend** — REST API with chat history and session management
+- 🐳 **Fully Dockerized** — persistent storage, runs with a single command
+- 🖥️ **Gradio UI** — simple chat interface for end users
+
+---
+
+## 🏗️ Architecture
+
+```
+User Input (text or voice)
+        ↓
+  Whisper STT (if voice)
+        ↓
+  Query → Qdrant Vector Search
+        ↓
+  Retrieved Arabic Articles (RAG)
+        ↓
+  Cohere Aya LLM + Prompt Engineering
+        ↓
+  Safety Filter
+        ↓
+  Response → edge-tts (if voice)
+```
+
+---
+
+## 📁 Project Structure
+
+```
 mums_app/
 ├── app/
 │   ├── config.py     ← Settings, API keys, model + Qdrant initialization
 │   ├── core.py       ← RAG/LLM/Voice logic
-│   ├── main.py       ← FastAPI server entry point
-├── data/             ← Qdrant data + docstore (mounted as Docker volume)
+│   ├── main.py       ← FastAPI entry point
+├── data/             ← Qdrant data + docstore (Docker volume)
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
 ├── .env.example
 └── .dockerignore
+```
 
-## Key Features
+---
 
-- Arabic RAG pipeline using LlamaIndex + Qdrant vector search
-- Custom dataset of 3,920 Arabic maternal care articles
-- Medical safety rules (blocks unsafe recommendations for infants)
-- Voice I/O: Whisper (speech-to-text) + edge-tts (text-to-speech)
-- Fully Dockerized: FastAPI backend + Gradio UI
-- Persistent storage: data survives container rebuilds
+## 🚀 Quick Start
 
-## Quick Start
-
-1. Add your data
-mkdir data/ and place your Qdrant + docstore files inside.
-
-2. Set environment variables
+**1. Set environment variables**
+```bash
 cp .env.example .env
+# Add your COHERE_API_KEY inside .env
+```
 
-3. Run with Docker
+**2. Run with Docker**
+```bash
 docker compose up --build
+```
 
-API: http://localhost:8000
-Docs: http://localhost:8000/docs
-Health check: http://localhost:8000/health
+| Service | URL |
+|---|---|
+| API | http://localhost:8000 |
+| API Docs | http://localhost:8000/docs |
+| Health Check | http://localhost:8000/health |
 
-For UI:
+**3. Run with UI**
+```bash
 docker compose --profile ui up --build
-UI: http://localhost:7860
+# UI: http://localhost:7860
+```
 
-## API Endpoints
+---
 
-| Method | Path       | Description                        |
-|--------|------------|------------------------------------|
-| POST   | /chat      | Send a message and get a response  |
-| GET    | /chats     | List conversations for a session   |
-| GET    | /history   | Get messages for a conversation    |
-| GET    | /health    | Service health check               |
+## 🔌 API Endpoints
 
-## Tech Stack
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/chat` | Send a message and get a response |
+| GET | `/chats` | List conversations for a session |
+| GET | `/history` | Get messages for a conversation |
+| GET | `/health` | Service health check |
 
-LlamaIndex · Qdrant · Cohere (Aya) · FastAPI · Docker
-Whisper · edge-tts · Python
+---
 
-## Team
+## 🛠️ Tech Stack
 
-Built by a team of 3 AI Engineering students as a graduation project.
-- Rokia Faysal 
-- mariam mostafa 
-- mohamed sherif 
+| Layer | Technology |
+|---|---|
+| LLM | Cohere Aya (Arabic-native) |
+| RAG | LlamaIndex + Qdrant |
+| Voice | Whisper + edge-tts |
+| Backend | FastAPI |
+| UI | Gradio |
+| Deployment | Docker + docker-compose |
+| Language | Python |
+
+---
+
+## 👩‍💻 Team
+
+Built as a graduation project by AI Engineering students.
+
+- Rokia Faysal
+- Mariam Mostafa
+- Mohamed Sherif
+
+---
+
+## 📄 License
+
+This project was built for academic purposes.
