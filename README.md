@@ -1,7 +1,6 @@
 #  Mums App — AI Maternity Assistant
 
-> A production-ready Arabic AI chatbot for maternal care, built with a full RAG pipeline, voice support, and Docker deployment.
-
+> An Arabic AI chatbot for maternal care — full RAG pipeline, medical safety layer, voice support, and Docker deployment.
 ---
 
 ##  What is Mums?
@@ -59,6 +58,17 @@ mums_app/
 ├── .env.example
 └── .dockerignore
 ```
+
+## Skills demonstrated
+
+- **RAG:** retrieval over 3,920 Arabic maternal-care articles with LlamaIndex, so answers are grounded in the dataset, not the model's memory.
+- **Vector search:** Qdrant as the vector store for indexing and querying article chunks.
+- **Guardrails:** a medical safety layer that checks responses and blocks unsafe infant recommendations before they reach the user.
+- **LLM application development:** a full chat feature (retrieval, generation, chat history, voice in/out) served as an API.
+- **FastAPI + Docker:** REST endpoints (`/chat`, `/chats`, `/history`, `/health`) packaged with Dockerfile and docker-compose.
+- **Data collection:** web-scraped and cleaned the Arabic article dataset.
+
+**My part (team of 3):** scraped and built the dataset, co-built the full RAG chat pipeline, and owned the FastAPI backend and Docker setup.
 
 ---
 
